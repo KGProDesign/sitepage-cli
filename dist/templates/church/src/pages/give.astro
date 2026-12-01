@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+---
+
+<Base title="Give" description={`How to give to ${site.church_name}.`}>
+  <section class="hero hero--page">
+    <div class="wrap">
+      <span class="label">Give</span>
+      <h1>Thank you for giving</h1>
+      <p class="hero__lead">
+        Your gifts support the life and work of {site.church_name}. Giving happens on our secure
+        giving page, which opens on another site.
+      </p>
+      <div class="actions">
+        <a class="button" href={site.give_url} rel="noopener">Go to our giving page</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = "A starter site. Replace this text with a sentence about yours.",
+  noindex = false,
+} = Astro.props;
+const siteName = "Your site";
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="site-name" href="/">{siteName}</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#start">Get started</a>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p>&copy; {year} {siteName}</p>
+        <!-- optional: delete freely -->
+        <p><a href="https://sitepage.app">Hosted on SitePage</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

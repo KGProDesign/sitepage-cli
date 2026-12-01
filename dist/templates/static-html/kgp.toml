@@ -1,0 +1,6 @@
+# SitePage site settings. Link this folder to your site with: kgp-site link --site NAME
+# (that adds a site = "NAME" line here). Then deploy a draft with: kgp-site deploy
+spa = false                # public/404.html serves unknown paths
+
+[build]
+publish = "public"         # no build step: the site is the public/ folder as it is

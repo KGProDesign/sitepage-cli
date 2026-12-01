@@ -1,0 +1,19 @@
+---
+import { formatDate, isoDate, type Sermon } from "../lib/sermons";
+
+interface Props {
+  sermon: Sermon;
+}
+
+const { sermon } = Astro.props;
+const { title, date, speaker, series, scripture, language } = sermon.data;
+---
+
+<article class="sermon-card">
+  <p class="sermon-card__meta">
+    <time class="label" datetime={isoDate(date)}>{formatDate(date, language)}</time>
+    {series && <span class="series-label">{series}</span>}
+  </p>
+  <h3 class="sermon-card__title"><a href={`/sermons/${sermon.id}/`}>{title}</a></h3>
+  <p class="sermon-card__detail">{speaker} &middot; {scripture.join("; ")}</p>
+</article>

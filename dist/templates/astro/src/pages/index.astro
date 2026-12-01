@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+
+const features = [
+  {
+    title: "Pages are files",
+    text: "Each file in src/pages/ becomes a page. Shared parts live in src/layouts/.",
+  },
+  {
+    title: "Static output",
+    text: "npm run build writes plain HTML and CSS to dist/, with no server code.",
+  },
+  {
+    title: "Ready for AI tools",
+    text: "AGENTS.md tells your assistant how to change, check and deploy this site.",
+  },
+];
+const steps = ["npm install", "kgp-site link --site SITE", "kgp-site deploy"];
+---
+
+<Base>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <span class="label">Astro starter</span>
+        <h1>A clear, fast home for your next idea.</h1>
+        <p class="hero__lead">
+          A static content site built with Astro. Edit <code>src/pages/index.astro</code>, change the colours
+          in <code>src/styles/global.css</code>, and put it online.
+        </p>
+        <div class="actions">
+          <a class="button" href="#start">Get started</a>
+          <a href="#features">See what is inside</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="label">What is inside</span>
+          <h2>Small on purpose</h2>
+        </div>
+        <div class="features">
+          {
+            features.map((f, i) => (
+              <article class="feature">
+                <span class="label">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="label">Get started</span>
+          <h2>Online in three commands</h2>
+          <p class="muted">
+            Install once, link this folder to your site once, then deploy a draft whenever you change it.
+          </p>
+        </div>
+        <ol class="steps">
+          {
+            steps.map((s) => (
+              <li>
+                <code>{s}</code>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+  </main>
+</Base>

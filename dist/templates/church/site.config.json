@@ -1,0 +1,7 @@
+{
+  "church_name": "Example Community Church",
+  "service_times": ["Sunday 9:00 and 11:00", "Wednesday 19:00 Bible study"],
+  "address": "100 Example Street, Example Town",
+  "give_url": "https://example.org/give",
+  "studytheword_slug": null
+}

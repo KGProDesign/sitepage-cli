@@ -1,0 +1,83 @@
+---
+import SermonCard from "../../components/SermonCard.astro";
+import Base from "../../layouts/Base.astro";
+import { formatDate, isoDate, publishedSermons, type Sermon } from "../../lib/sermons";
+import { site } from "../../lib/site";
+
+const list = await publishedSermons();
+
+// One heading per series below the dated list; a series filter that needs no script.
+const bySeries = new Map<string, Sermon[]>();
+for (const sermon of list) {
+  const series = sermon.data.series;
+  if (!series) continue;
+  bySeries.set(series, [...(bySeries.get(series) ?? []), sermon]);
+}
+const seriesSlug = (name: string) =>
+  `series-${name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")}`;
+---
+
+<Base title="Sermons" description={`Recent sermons from ${site.church_name}.`}>
+  <section class="hero hero--page">
+    <div class="wrap">
+      <span class="label">Sermons</span>
+      <h1>Listen again</h1>
+      <p class="hero__lead">Catch up on recent Sundays, newest first, with a guide for small groups.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Newest first</span>
+        <h2>All sermons</h2>
+      </div>
+      {
+        list.length ? (
+          <ul class="sermon-list">
+            {list.map((sermon) => (
+              <li>
+                <SermonCard sermon={sermon} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="muted">No sermons yet.</p>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    bySeries.size > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section__head">
+            <span class="label">Series</span>
+            <h2>By series</h2>
+          </div>
+          <div class="series-index">
+            {[...bySeries].map(([name, sermons]) => (
+              <div class="series-index__group" id={seriesSlug(name)}>
+                <h3>{name}</h3>
+                <ul class="series-index__list">
+                  {sermons.map((sermon) => (
+                    <li>
+                      <a href={`/sermons/${sermon.id}/`}>{sermon.data.title}</a>
+                      <time class="label" datetime={isoDate(sermon.data.date)}>
+                        {formatDate(sermon.data.date, sermon.data.language)}
+                      </time>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>

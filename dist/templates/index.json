@@ -1,0 +1,20 @@
+[
+  {
+    "name": "static-html",
+    "title": "Static HTML",
+    "description": "Plain HTML and CSS, no build step.",
+    "node": null
+  },
+  {
+    "name": "astro",
+    "title": "Astro",
+    "description": "A static content site built with Astro.",
+    "node": ">=22.23.4"
+  },
+  {
+    "name": "church",
+    "title": "Church",
+    "description": "A church site with a sermon archive built from sermon packages.",
+    "node": ">=22.23.4"
+  }
+]

@@ -1,0 +1,7 @@
+# SitePage site settings. Link this folder to your site with: kgp-site link --site NAME
+# (that adds a site = "NAME" line here). Then deploy a draft with: kgp-site deploy
+spa = false                # dist/404.html serves unknown paths
+
+[build]
+command = "npm run build"
+publish = "dist"

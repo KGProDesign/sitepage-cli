@@ -1,0 +1,59 @@
+---
+import SermonCard from "../components/SermonCard.astro";
+import Base from "../layouts/Base.astro";
+import { publishedSermons } from "../lib/sermons";
+import { site } from "../lib/site";
+
+const [latest] = await publishedSermons();
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <span class="label">Welcome</span>
+      <h1>{site.church_name}</h1>
+      <p class="hero__lead">
+        Everyone is welcome here, whether this is your first Sunday or you have been coming for
+        years. Replace this sentence with a short welcome from your church.
+      </p>
+      <div class="actions">
+        <a class="button" href="/visit/">Plan a visit</a>
+        <a href="/sermons/">Listen to recent sermons</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="times">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Join us</span>
+        <h2>Service times</h2>
+      </div>
+      <div class="church-grid">
+        <ul class="service-times">
+          {site.service_times.map((time) => <li>{time}</li>)}
+        </ul>
+        <aside class="plan-visit" aria-labelledby="plan-visit-title">
+          <span class="label">Plan a visit</span>
+          <h3 id="plan-visit-title">First time with us?</h3>
+          <address class="plan-visit__address">{site.address}</address>
+          <p class="muted">
+            Come as you are. Someone will meet you at the door and help you find a seat.
+          </p>
+          <a href="/visit/">What to expect on your first visit</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="latest">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Latest sermon</span>
+        <h2>Catch up on Sunday</h2>
+      </div>
+      {latest ? <SermonCard sermon={latest} /> : <p class="muted">Sermons will appear here.</p>}
+      <p class="section__more"><a href="/sermons/">See all sermons</a></p>
+    </div>
+  </section>
+</Base>

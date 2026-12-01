@@ -1,0 +1,113 @@
+---
+import { getEntry, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Base from "../../../layouts/Base.astro";
+import { embedUrl, scriptureUrl, youtubeId } from "../../../lib/media";
+import { formatDate, isoDate, publishedSermons, type Sermon } from "../../../lib/sermons";
+
+export const getStaticPaths = (async () =>
+  (await publishedSermons()).map((e) => ({
+    params: { id: e.id },
+    props: { e },
+  }))) satisfies GetStaticPaths;
+
+const { e } = Astro.props as { e: Sermon };
+const { title, date, speaker, series, scripture, bible_version, language, media } = e.data;
+const videoId = youtubeId(media.video_url);
+const { Content } = await render(e);
+
+const discussion = await getEntry("discussions", e.id);
+const Guide = discussion ? (await render(discussion)).Content : null;
+---
+
+<Base title={title} description={`${title}, a sermon by ${speaker}.`} lang={language}>
+  <section class="hero hero--page">
+    <div class="wrap">
+      <span class="label">Sermon</span>
+      <h1>{title}</h1>
+      <p class="sermon-meta">
+        <time datetime={isoDate(date)}>{formatDate(date, language)}</time>
+        <span>{speaker}</span>
+        {series && <span class="series-label">{series}</span>}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap sermon-body">
+      {
+        videoId ? (
+          <div class="video-embed">
+            <iframe
+              class="video-embed__frame"
+              src={embedUrl(videoId)}
+              title={`Video: ${title}`}
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture"
+              allowfullscreen
+            />
+          </div>
+        ) : (
+          media.video_url && (
+            <p>
+              <a href={media.video_url} rel="noopener">
+                Watch the video
+              </a>
+            </p>
+          )
+        )
+      }
+      {
+        media.audio_url && (
+          <p>
+            <a href={media.audio_url} rel="noopener">
+              Listen
+            </a>
+          </p>
+        )
+      }
+
+      <div class="scripture">
+        <span class="label">Scripture</span>
+        <ul class="scripture-refs">
+          {
+            scripture.map((ref) => (
+              <li>
+                <a href={scriptureUrl(ref, bible_version)} rel="noopener">
+                  {ref}
+                </a>{" "}
+                <span class="muted">({bible_version})</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="sermon-summary">
+        <h2>Summary</h2>
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+
+      {
+        Guide && (
+          <section class="discussion-guide" aria-labelledby="discussion-guide">
+            <h2 id="discussion-guide">Discussion guide</h2>
+            <div class="prose">
+              <Guide />
+            </div>
+            <p>
+              <a class="button" href={`/sermons/${e.id}/discussion.md`} download>
+                Download the guide
+              </a>
+            </p>
+          </section>
+        )
+      }
+
+      <p class="section__more"><a href="/sermons/">All sermons</a></p>
+    </div>
+  </section>
+</Base>

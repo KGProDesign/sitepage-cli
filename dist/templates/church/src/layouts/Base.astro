@@ -1,0 +1,75 @@
+---
+import "../styles/global.css";
+import { site } from "../lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+  noindex?: boolean;
+  mainClass?: string;
+}
+
+const {
+  title,
+  description = `${site.church_name}: service times, how to visit and recent sermons.`,
+  lang = "en",
+  noindex = false,
+  mainClass,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${site.church_name}` : site.church_name;
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/sermons/", label: "Sermons" },
+  { href: "/visit/", label: "Visit" },
+  { href: "/give/", label: "Give" },
+  ...(site.studytheword_slug ? [{ href: "/connect/", label: "Connect" }] : []),
+];
+
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="site-name" href="/">{site.church_name}</a>
+        <nav class="site-nav" aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class={mainClass}>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p>&copy; {year} {site.church_name}</p>
+        <!-- optional: delete freely -->
+        <p><a href="https://sitepage.app">Hosted on SitePage</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

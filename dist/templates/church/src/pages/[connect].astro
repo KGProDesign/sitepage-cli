@@ -1,0 +1,37 @@
+---
+// /connect/ is built only when site.config.json sets studytheword_slug. A dynamic route is used
+// so that, without a slug, no page and no nav link exist at all.
+import type { GetStaticPaths } from "astro";
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+
+export const getStaticPaths = (() =>
+  site.studytheword_slug ? [{ params: { connect: "connect" } }] : []) satisfies GetStaticPaths;
+
+const slug = site.studytheword_slug ?? "";
+---
+
+<Base title="Connect" description={`Connect with ${site.church_name} on StudyTheWord.app.`}>
+  <section class="hero hero--page">
+    <div class="wrap">
+      <span class="label">Connect</span>
+      <h1>Study with us during the week</h1>
+      <p class="hero__lead">
+        Read along, follow the current series and keep up with what we are studying together.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap connect-embed">
+      <iframe
+        class="connect-embed__frame"
+        src={`https://studytheword.app/embed/${slug}`}
+        title={`${site.church_name} on StudyTheWord.app`}
+        loading="lazy"></iframe>
+      <p class="connect-embed__fallback">
+        <a href={`https://studytheword.app/${slug}`} rel="noopener">Open on StudyTheWord.app</a>
+      </p>
+    </div>
+  </section>
+</Base>
